@@ -13,6 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -28,6 +30,7 @@
         <a href="#flightplan">タイムテーブル</a>
         <a href="#cfp">登壇者募集</a>
         <a href="#venue">会場</a>
+        <a href="#crew">実行委員</a>
       </nav>
     </div>
   </header>
@@ -50,7 +53,7 @@
         </div>
 
         <figure class="hero__chart" aria-hidden="true">
-          <svg viewBox="0 0 560 520" xmlns="http://www.w3.org/2000/svg">
+          <svg class="chart-before" viewBox="0 0 560 520" xmlns="http://www.w3.org/2000/svg">
             <!-- stars -->
             <path d="M0 -10 Q 1.2 -1.2 10 0 Q 1.2 1.2 0 10 Q -1.2 1.2 -10 0 Q -1.2 -1.2 0 -10 Z" transform="translate(470 70) scale(1.1)" class="c-star"/>
             <path d="M0 -10 Q 1.2 -1.2 10 0 Q 1.2 1.2 0 10 Q -1.2 1.2 -10 0 Q -1.2 -1.2 0 -10 Z" transform="translate(528 190) scale(0.7)" class="c-star"/>
@@ -72,26 +75,53 @@
             <!-- 2026 launch -->
             <path d="M24 512 Q 34 486 52 462" class="c-launch"/>
             <!-- AI boost -->
-            <path d="M52 462 C 72 412, 86 362, 86 300" class="c-boost"/>
+            <path d="M52 462 C 72 412, 86 362, 86 300" class="c-boost" pathLength="1"/>
             <!-- 2027 orbit -->
-            <path d="M86 300 A 214 214 0 0 1 300 86" class="c-grow"/>
+            <path d="M86 300 A 214 214 0 0 1 300 86" class="c-grow" pathLength="1"/>
             <circle cx="24" cy="512" r="6" class="c-dot c-dot--ink"/>
             <circle cx="86" cy="300" r="7" class="c-dot c-dot--grow"/>
             <!-- rocket (original line art) -->
-            <g transform="translate(300 86) rotate(90) scale(1.5)" class="c-rocket">
+            <g class="cb-rocket"><g transform="translate(300 86) rotate(90) scale(1.5)" class="c-rocket">
               <path d="M-5 24 Q 0 46 5 24 Z" class="c-flame"/>
               <path d="M-10 6 L -21 24 L -10 19 Z" class="c-fin"/>
               <path d="M10 6 L 21 24 L 10 19 Z" class="c-fin"/>
               <path d="M0 -32 C 13 -20 14 4 10 20 L -10 20 C -14 4 -13 -20 0 -32 Z" class="c-body"/>
               <circle cx="0" cy="-8" r="5.5" class="c-window"/>
-            </g>
+            </g></g>
             <!-- labels -->
-            <text x="40" y="500" class="c-text">2026 LAUNCH</text>
-            <text x="40" y="517" class="c-text c-text--muted">打ち上げ</text>
-            <text x="104" y="410" class="c-text c-text--boost">AI BOOST</text>
-            <text x="104" y="427" class="c-text c-text--muted">AIによる加速</text>
-            <text x="342" y="48" class="c-text c-text--grow">2027 ORBIT</text>
-            <text x="342" y="65" class="c-text c-text--muted">軌道投入</text>
+            <text x="40" y="500" class="c-text cb-l1">2026 LAUNCH</text>
+            <text x="40" y="517" class="c-text c-text--muted cb-l1">打ち上げ</text>
+            <text x="104" y="410" class="c-text c-text--boost cb-l2">AI BOOST</text>
+            <text x="104" y="427" class="c-text c-text--muted cb-l2">AIによる加速</text>
+            <text x="342" y="48" class="c-text c-text--grow cb-l3">2027 ORBIT</text>
+            <text x="342" y="65" class="c-text c-text--muted cb-l3">軌道投入</text>
+          </svg>
+          <svg class="chart-mon" viewBox="0 0 560 520" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <clipPath id="mon-in"><circle cx="500" cy="420" r="256"/></clipPath>
+              <clipPath id="mon-fuji"><path d="M150,690 L150,610 C260,585 360,505 440,430 L560,430 C640,505 740,585 850,610 L850,690 Z"/></clipPath>
+            </defs>
+            <g transform="translate(280 262) scale(0.68) translate(-500 -420)">
+              <!-- 2027 orbit: the ring, open at the top -->
+              <path d="M555.3 135.3 A290 290 0 1 1 444.7 135.3" class="m-ring" pathLength="1"/>
+              <!-- 2026 launch: Fuji -->
+              <g class="ma-fuji"><g clip-path="url(#mon-in)">
+                <path d="M150,690 L150,610 C260,585 360,505 440,430 L560,430 C640,505 740,585 850,610 L850,690 Z" class="m-fuji"/>
+                <g clip-path="url(#mon-fuji)"><path d="M320,520 L400,486 L428,512 L462,482 L500,514 L538,482 L572,512 L600,486 L680,520" class="m-snow"/></g>
+                <path d="M150 640 H850 M150 662 H850" class="m-mist"/>
+              </g></g>
+              <!-- AI boost: the trail -->
+              <path d="M486 300 L482 418 M500 285 L500 418 M514 300 L518 418" class="m-trail ma-trail"/>
+              <!-- rocket breaking through the ring -->
+              <g class="ma-rocket"><g transform="translate(500 190) scale(1.75)">
+                <path d="M-8 44 Q0 70 8 44 Z" class="m-flame"/>
+                <path d="M0,-64 C24,-40 26,4 19,32 L-19,32 C-26,4 -24,-40 0,-64 Z M-17,2 L-40,42 L-17,36 Z M17,2 L40,42 L17,36 Z M-11,34 L-8,44 L8,44 L11,34 Z" class="m-rocket"/>
+                <circle cx="0" cy="-20" r="10" class="m-window"/>
+                <path d="M-19 24 H19" class="m-band"/>
+              </g></g>
+              <path d="M330 280 Q333.6 296.4 350 300 Q333.6 303.6 330 320 Q326.4 303.6 310 300 Q326.4 296.4 330 280 Z M680 250 Q682.7 262.3 695 265 Q682.7 267.7 680 280 Q677.3 267.7 665 265 Q677.3 262.3 680 250 Z M370 391 Q371.62 398.38 379 400 Q371.62 401.62 370 409 Q368.38 401.62 361 400 Q368.38 398.38 370 391 Z" class="m-star ma-star"/>
+              <path d="M640 369 Q641.98 378.02 651 380 Q641.98 381.98 640 391 Q638.02 381.98 629 380 Q638.02 378.02 640 369 Z" class="m-star m-star--boost ma-star"/>
+            </g>
           </svg>
         </figure>
       </div>
@@ -260,6 +290,127 @@
       </div>
     </section>
 
+    <section class="section section--tint" id="crew">
+      <div class="wrap crew">
+        <div>
+          <p class="label">Crew / Mission 2027</p>
+          <h2 class="section__title">実行委員</h2>
+          <p class="crew__lead">Amplify Japan User Groupの実行委員が、企画から当日の運営までを担当しています。</p>
+        </div>
+        <!--
+          実行委員の追加：下の <li class="crew__card">（Specialist のもの）を1つコピーし、
+          名前（2か所）・Xのアカウント（2か所）・アイコン画像のURLを書き換えてPRを出してください。
+          並びは Commander（実行委員長）→ Pilot（副実行委員長）→ Specialist（実行委員）です。
+          Daijiro Wachi さん（AWS）のカードはいちばん最後に置くので、追加するカードはその直前に入れてください。
+          CREW 番号とバーコードは並び順とXのアカウントから自動で付きます。
+        -->
+        <ol class="crew__grid">
+          <li class="crew__card crew__card--lead">
+            <a href="https://x.com/ikenyal" target="_blank" rel="noopener">
+              <span class="crew__patch"><img src="favicon.svg" alt=""></span>
+              <span class="crew__helmet"><img class="crew__avatar" src="https://pbs.twimg.com/profile_images/1523872023264448512/ZCZYzTiQ_400x400.jpg" alt="池田 健人" loading="lazy"></span>
+              <span class="crew__position">Commander</span>
+              <span class="crew__name">池田 健人</span>
+              <span class="crew__role">実行委員長</span>
+              <span class="crew__handle"><svg class="x-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@ikenyal</span>
+            </a>
+          </li>
+          <li class="crew__card crew__card--lead">
+            <a href="https://x.com/mkdev_10" target="_blank" rel="noopener">
+              <span class="crew__patch"><img src="favicon.svg" alt=""></span>
+              <span class="crew__helmet"><img class="crew__avatar" src="https://pbs.twimg.com/profile_images/1875511209266720768/H50F_-68_400x400.jpg" alt="桒原 政睦" loading="lazy"></span>
+              <span class="crew__position">Pilot</span>
+              <span class="crew__name">桒原 政睦</span>
+              <span class="crew__role">副実行委員長</span>
+              <span class="crew__handle"><svg class="x-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@mkdev_10</span>
+            </a>
+          </li>
+          <li class="crew__card">
+            <a href="https://x.com/dayjournal_nori" target="_blank" rel="noopener">
+              <span class="crew__patch"><img src="favicon.svg" alt=""></span>
+              <span class="crew__helmet"><img class="crew__avatar" src="https://pbs.twimg.com/profile_images/1996851988978716672/RBU9OzUw_400x400.jpg" alt="桐本 靖規" loading="lazy"></span>
+              <span class="crew__position">Specialist</span>
+              <span class="crew__name">桐本 靖規</span>
+              <span class="crew__role">実行委員</span>
+              <span class="crew__handle"><svg class="x-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@dayjournal_nori</span>
+            </a>
+          </li>
+          <li class="crew__card">
+            <a href="https://x.com/fossamagna" target="_blank" rel="noopener">
+              <span class="crew__patch"><img src="favicon.svg" alt=""></span>
+              <span class="crew__helmet"><img class="crew__avatar" src="https://avatars.githubusercontent.com/u/1638848?v=4" alt="村上 雅彦" loading="lazy"></span>
+              <span class="crew__position">Specialist</span>
+              <span class="crew__name">村上 雅彦</span>
+              <span class="crew__role">実行委員</span>
+              <span class="crew__handle"><svg class="x-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@fossamagna</span>
+            </a>
+          </li>
+          <li class="crew__card">
+            <a href="https://x.com/adt0705" target="_blank" rel="noopener">
+              <span class="crew__patch"><img src="favicon.svg" alt=""></span>
+              <span class="crew__helmet"><img class="crew__avatar" src="https://pbs.twimg.com/profile_images/1905100814290735104/QZlSvfIC_400x400.png" alt="足立 優司" loading="lazy"></span>
+              <span class="crew__position">Specialist</span>
+              <span class="crew__name">足立 優司</span>
+              <span class="crew__role">実行委員</span>
+              <span class="crew__handle"><svg class="x-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@adt0705</span>
+            </a>
+          </li>
+          <li class="crew__card">
+            <a href="https://x.com/tacck" target="_blank" rel="noopener">
+              <span class="crew__patch"><img src="favicon.svg" alt=""></span>
+              <span class="crew__helmet"><img class="crew__avatar" src="https://pbs.twimg.com/profile_images/1571789838097207297/V2aYM6_A_400x400.jpg" alt="木原 卓也" loading="lazy"></span>
+              <span class="crew__position">Specialist</span>
+              <span class="crew__name">木原 卓也</span>
+              <span class="crew__role">実行委員</span>
+              <span class="crew__handle"><svg class="x-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@tacck</span>
+            </a>
+          </li>
+          <li class="crew__card">
+            <a href="https://x.com/coa00" target="_blank" rel="noopener">
+              <span class="crew__patch"><img src="favicon.svg" alt=""></span>
+              <span class="crew__helmet"><img class="crew__avatar" src="https://github.com/coa00.png" alt="青木 光平" loading="lazy"></span>
+              <span class="crew__position">Specialist</span>
+              <span class="crew__name">青木 光平</span>
+              <span class="crew__role">実行委員</span>
+              <span class="crew__handle"><svg class="x-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@coa00</span>
+            </a>
+          </li>
+          <li class="crew__card">
+            <a href="https://x.com/amixedcolor" target="_blank" rel="noopener">
+              <span class="crew__patch"><img src="favicon.svg" alt=""></span>
+              <span class="crew__helmet"><img class="crew__avatar" src="images/crew/amixedcolor.jpg" alt="保 龍児（エイミ / amixedcolor）" loading="lazy"></span>
+              <span class="crew__position">Specialist</span>
+              <span class="crew__name">保 龍児</span>
+              <span class="crew__nick">エイミ / amixedcolor</span>
+              <span class="crew__role">実行委員</span>
+              <span class="crew__handle"><svg class="x-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@amixedcolor</span>
+            </a>
+          </li>
+          <li class="crew__card">
+            <a href="https://x.com/K5ARULtkUA4594" target="_blank" rel="noopener">
+              <span class="crew__patch"><img src="favicon.svg" alt=""></span>
+              <span class="crew__helmet"><img class="crew__avatar" src="images/crew/takenoko.jpg" alt="宮崎 健太（たけのこ）" loading="lazy"></span>
+              <span class="crew__position">Specialist</span>
+              <span class="crew__name">宮崎 健太</span>
+              <span class="crew__nick">たけのこ</span>
+              <span class="crew__role">実行委員</span>
+              <span class="crew__handle"><svg class="x-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@K5ARULtkUA4594</span>
+            </a>
+          </li>
+          <li class="crew__card">
+            <a href="https://x.com/watilde" target="_blank" rel="noopener">
+              <span class="crew__patch"><img src="favicon.svg" alt=""></span>
+              <span class="crew__helmet"><img class="crew__avatar" src="https://github.com/watilde.png" alt="Daijiro Wachi" loading="lazy"></span>
+              <span class="crew__position">Specialist</span>
+              <span class="crew__name">Daijiro Wachi</span>
+              <span class="crew__role">実行委員</span>
+              <span class="crew__handle"><svg class="x-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@watilde</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <section class="register" id="register">
       <div class="wrap register__inner">
         <div>
@@ -286,6 +437,27 @@
   <script>
     const footerYear = document.getElementById("js-year");
     if (footerYear) footerYear.textContent = new Date().getFullYear();
+    // 実行委員のIDバッジ：Xのアカウント名を本物のバーコード（Code 128）にする
+    (() => {
+      const P = "11011001100 11001101100 11001100110 10010011000 10010001100 10001001100 10011001000 10011000100 10001100100 11001001000 11001000100 11000100100 10110011100 10011011100 10011001110 10111001100 10011101100 10011100110 11001110010 11001011100 11001001110 11011100100 11001110100 11101101110 11101001100 11100101100 11100100110 11101100100 11100110100 11100110010 11011011000 11011000110 11000110110 10100011000 10001011000 10001000110 10110001000 10001101000 10001100010 11010001000 11000101000 11000100010 10110111000 10110001110 10001101110 10111011000 10111000110 10001110110 11101110110 11010001110 11000101110 11011101000 11011100010 11011101110 11101011000 11101000110 11100010110 11101101000 11101100010 11100011010 11101111010 11001000010 11110001010 10100110000 10100001100 10010110000 10010000110 10000101100 10000100110 10110010000 10110000100 10011010000 10011000010 10000110100 10000110010 11000010010 11001010000 11110111010 11000010100 10001111010 10100111100 10010111100 10010011110 10111100100 10011110100 10011110010 11110100100 11110010100 11110010010 11011011110 11011110110 11110110110 10101111000 10100011110 10001011110 10111101000 10111100010 11110101000 11110100010 10111011110 10111101110 11101011110 11110101110 11010000100 11010010000 11010011100 1100011101011".split(" ");
+      const encode = (s) => {
+        const v = [104, ...[...s].map((ch) => ch.charCodeAt(0) - 32)];
+        const sum = v.slice(1).reduce((a, x, i) => a + x * (i + 1), 104) % 103;
+        return [...v, sum].map((x) => P[x]).join("") + P[106];
+      };
+      document.querySelectorAll(".crew__card a").forEach((a) => {
+        const handle = "@" + a.getAttribute("href").split("/").pop();
+        if (!/^[\x20-\x7e]+$/.test(handle)) return;
+        const m = encode(handle);
+        let rects = "";
+        for (let i = 0; i < m.length; i++) if (m[i] === "1") rects += `<rect x="${i}" width="1" height="1"/>`;
+        const el = document.createElement("span");
+        el.className = "crew__barcode";
+        el.setAttribute("aria-hidden", "true");
+        el.innerHTML = `<svg viewBox="0 0 ${m.length} 1" preserveAspectRatio="none" shape-rendering="crispEdges">${rects}</svg>`;
+        a.appendChild(el);
+      });
+    })();
   </script>
 </body>
 </html>
