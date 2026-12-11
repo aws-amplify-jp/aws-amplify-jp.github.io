@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="168 68 664 664">
+  <defs><clipPath id="i"><circle cx="500" cy="420" r="262"/></clipPath><clipPath id="f"><path d="M150,690 L150,610 C260,585 360,505 440,430 L560,430 C640,505 740,585 850,610 L850,690 Z"/></clipPath></defs>
+  <circle cx="500" cy="400" r="332" fill="#f4f1ea"/>
+  <path d="M565.2 137.4 A290 290 0 1 1 434.8 137.4" fill="none" stroke="#0b7a5b" stroke-width="40"/>
+  <g clip-path="url(#i)"><path d="M150,690 L150,610 C260,585 360,505 440,430 L560,430 C640,505 740,585 850,610 L850,690 Z" fill="#111827"/><g clip-path="url(#f)"><path d="M320,520 L400,486 L428,512 L462,482 L500,514 L538,482 L572,512 L600,486 L680,520" fill="none" stroke="#f4f1ea" stroke-width="12"/></g></g>
+  <path d="M484 300 L482 418 M500 285 L500 418 M516 300 L518 418" stroke="#ec5b13" stroke-width="12" stroke-linecap="round"/>
+  <g transform="translate(500 190) scale(1.75)"><path d="M-8 44 Q0 70 8 44 Z" fill="#ec5b13"/><path d="M0,-64 C24,-40 26,4 19,32 L-19,32 C-26,4 -24,-40 0,-64 Z M-17,2 L-40,42 L-17,36 Z M17,2 L40,42 L17,36 Z M-11,34 L-8,44 L8,44 L11,34 Z" fill="#111827"/><circle cx="0" cy="-20" r="10" fill="#f4f1ea"/></g>
+</svg>

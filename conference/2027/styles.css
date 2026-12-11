@@ -345,6 +345,51 @@ figure {
   color: var(--grow);
 }
 
+/* hero: launch -> orbit, then it settles into the mon */
+.hero__chart { position: relative; }
+.hero__chart .chart-mon { position: absolute; inset: 0; }
+.chart-before .cb-rocket, .chart-mon .ma-trail { transform-box: fill-box; }
+.chart-before { animation: hc-out 0.7s ease-in 4.1s both; transform-origin: 50% 50%; }
+.chart-before .c-star, .chart-before .c-dot, .chart-before .c-orbit, .chart-before .c-planet, .chart-before .c-ring, .chart-before .c-ring-gap { animation: hc-in 0.6s ease-out 0.1s both; }
+.chart-before .c-launch { animation: hc-in 0.6s ease-out 0.5s both; }
+.chart-before .cb-l1 { animation: hc-in 0.5s ease-out 0.7s both; }
+.chart-before .c-boost { stroke-dasharray: 1; animation: hc-draw 0.8s ease-in 1.0s both; }
+.chart-before .cb-l2 { animation: hc-in 0.5s ease-out 1.4s both; }
+.chart-before .c-grow { stroke-dasharray: 1; animation: hc-draw 1.2s ease-out 1.8s both; }
+.chart-before .cb-l3 { animation: hc-in 0.5s ease-out 2.6s both; }
+.chart-before .cb-rocket { animation: hc-pop 0.6s cubic-bezier(.3,1.6,.5,1) 2.8s both; transform-origin: 50% 50%; }
+.chart-mon { pointer-events: none; }
+.chart-mon .m-ring { stroke-dasharray: 1; animation: hc-draw 1.0s ease-out 4.3s both; }
+.chart-mon .ma-fuji { animation: hc-rise 0.7s cubic-bezier(.2,.8,.2,1) 4.4s both; }
+.chart-mon .ma-trail { animation: hc-trail 0.5s ease-out 4.9s both; transform-origin: 50% 100%; }
+.chart-mon .ma-rocket { animation: hc-launch 0.8s cubic-bezier(.2,1.4,.4,1) 4.9s both; }
+.chart-mon .ma-star { animation: hc-in 0.5s ease-out 5.4s both; }
+@keyframes hc-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hc-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.94); } }
+@keyframes hc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes hc-pop { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: scale(1); } }
+@keyframes hc-rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes hc-trail { from { opacity: 0; transform: scaleY(0); } to { opacity: 1; transform: scaleY(1); } }
+@keyframes hc-launch { from { opacity: 0; transform: translateY(160px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .chart-before { display: none; }
+  .hero__chart .chart-mon { position: static; }
+  .hero__chart * { animation: none !important; }
+}
+
+/* mon (shared with the 2027 T-shirt) */
+.m-ring { fill: none; stroke: var(--grow); stroke-width: 26; }
+.m-fuji { fill: var(--ink); }
+.m-snow { fill: none; stroke: var(--paper); stroke-width: 9; stroke-linejoin: miter; }
+.m-mist { fill: none; stroke: var(--paper); stroke-width: 7; }
+.m-trail { fill: none; stroke: var(--boost); stroke-width: 8; stroke-linecap: round; }
+.m-flame { fill: var(--boost); }
+.m-rocket { fill: var(--ink); }
+.m-window { fill: var(--paper); }
+.m-band { stroke: var(--paper); stroke-width: 4; }
+.m-star { fill: var(--ink); }
+.m-star--boost { fill: var(--boost); }
+
 .c-planet {
   fill: var(--ink);
 }
@@ -672,7 +717,8 @@ figure {
 /* Recap / Venue */
 
 .recap,
-.venue {
+.venue,
+.crew {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: 64px;
@@ -767,7 +813,8 @@ figure {
   .about,
   .pillars,
   .recap,
-  .venue {
+  .venue,
+  .crew {
     grid-template-columns: 1fr;
   }
 
@@ -787,7 +834,8 @@ figure {
   }
 
   .recap,
-  .venue {
+  .venue,
+  .crew {
     gap: 24px;
   }
 }
@@ -910,4 +958,34 @@ figure {
   padding-bottom: 32px;
   font-size: 0.85rem;
   color: var(--ink-muted);
+}
+
+/* crew: astronaut-style ID badges */
+.crew__lead { margin-top: 16px; color: var(--ink-muted); }
+.crew__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 16px; counter-reset: crew; }
+.crew__card { counter-increment: crew; }
+.crew__card a { position: relative; display: flex; flex-direction: column; align-items: center; height: 100%; padding: 46px 10px 34px; border-radius: 12px; background: #fbfaf6; color: var(--ink); text-align: center; text-decoration: none; box-shadow: 0 1px 0 var(--line), 0 6px 14px rgba(17, 24, 39, 0.08); transition: transform .2s, box-shadow .2s; overflow: hidden; }
+/* header band with lanyard slot */
+.crew__card a::before { content: "CREW " counter(crew, decimal-leading-zero); position: absolute; top: 0; left: 0; right: 0; height: 34px; padding: 15px 10px 0; background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.16em; text-align: left; white-space: pre; box-shadow: inset 0 -3px 0 var(--grow); }
+.crew__card--lead a::before { box-shadow: inset 0 -3px 0 var(--boost); }
+.crew__barcode { position: absolute; bottom: 8px; left: 14px; right: 14px; height: 18px; }
+.crew__barcode svg { display: block; width: 100%; height: 100%; fill: var(--ink); }
+.crew__card a:hover { transform: translateY(-3px) rotate(-0.8deg); box-shadow: 0 1px 0 var(--line), 0 12px 22px rgba(17, 24, 39, 0.14); }
+.crew__patch { position: absolute; top: 9px; right: 8px; width: 20px; height: 20px; }
+.crew__patch img { width: 100%; height: 100%; display: block; }
+.crew__helmet { position: relative; margin-top: 6px; padding: 4px; border-radius: 10px; border: 2px solid var(--ink); background: var(--paper-tint); }
+.crew__helmet::before { content: ""; position: absolute; top: -14px; left: 50%; width: 26px; height: 6px; margin-left: -13px; border-radius: 3px; background: var(--paper-tint); box-shadow: inset 0 1px 2px rgba(17, 24, 39, 0.25); }
+.crew__avatar { display: block; width: 72px; height: 72px; border-radius: 6px; object-fit: cover; background: var(--paper-tint); }
+.crew__position { margin-top: 10px; white-space: nowrap; font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grow); }
+.crew__card--lead .crew__position { color: var(--boost); }
+.crew__name { margin-top: 2px; font-weight: 700; }
+.crew__nick { font-size: 0.7rem; color: var(--ink-muted); line-height: 1.3; }
+.crew__role { font-size: 0.72rem; color: var(--ink-muted); }
+.crew__handle { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted); max-width: 100%; overflow-wrap: anywhere; }
+
+/* wide screens: the first 4 badges sit beside the heading, the rest run right-aligned across the full width */
+@media (min-width: 1101px) {
+  .crew > div { grid-column: 1; grid-row: 1; position: relative; z-index: 1; }
+  .crew .crew__grid { grid-column: 1 / -1; grid-row: 1; --card: calc(((100% - 64px) * 0.6 - 48px) / 4); grid-template-columns: repeat(6, var(--card)); justify-content: end; }
+  .crew .crew__card:first-child { grid-column-start: 3; }
 }
