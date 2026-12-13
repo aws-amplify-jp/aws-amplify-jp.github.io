@@ -13,6 +13,7 @@ PRにて受け付けています。[こちら](https://github.com/aws-amplify-jp
 
 | イベント名           | 日時               | 詳細 URL                                          |
 | :------------------- | :----------------- | :------------------------------------------------ |
+| AWS Amplify Conference 2027 by Amplify Japan UG | 2027年1月18日 | [イベントサイト](../conference/2027/) |
 | AWS Amplify Conference 2026 by Amplify Japan UG | 2026年1月20日 | [イベントサイト](../conference/2026/) |
 | Amplify Boost Up #09ーAWS CDK Conference ハンズオン 復習会 | 2025年7月29日 | https://aws-amplify-jp.connpass.com/event/362557/ |
 | Amplify Boost Up #08ーAmplify AI Kit オンライン ハンズオン | 2025年4月24日 | https://aws-amplify-jp.connpass.com/event/350962/ |
