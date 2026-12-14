@@ -271,6 +271,36 @@ figure {
   color: var(--ink);
 }
 
+/* 言語切替（JA / EN） */
+.lang {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.lang a {
+  padding: 6px 11px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--ink-muted);
+}
+
+.lang a:hover {
+  color: var(--ink);
+}
+
+.lang a[aria-current="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
 /* ---------- ヒーロー ---------- */
 
 .hero {
