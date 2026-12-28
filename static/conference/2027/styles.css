@@ -271,6 +271,19 @@ figure {
   color: var(--ink);
 }
 
+/* 項目が増えても折り返さないようにする */
+.nav__brand,
+.nav__links a {
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .nav__links {
+    gap: 14px;
+    font-size: 0.82rem;
+  }
+}
+
 /* 言語切替（JA / EN） */
 .lang {
   display: inline-flex;
