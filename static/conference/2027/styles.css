@@ -690,6 +690,97 @@ figure {
   padding-inline: 16px;
 }
 
+.plan__row span a {
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.plan__row span a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Speakers */
+
+.speakers {
+  margin-top: 48px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 24px;
+}
+
+.speaker {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+  padding: 40px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+}
+
+.speaker__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--paper-tint);
+}
+
+.speaker__slot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.speaker__slot time {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.speaker__title {
+  margin-top: 12px;
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  font-weight: 900;
+  line-height: 1.5;
+}
+
+.speaker__name {
+  margin-top: 24px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.speaker__org {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.speaker__bio {
+  margin-top: 16px;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 640px) {
+  .speaker {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px;
+  }
+
+  .speaker__photo {
+    width: 128px;
+  }
+}
+
 /* Signal（お知らせ） */
 
 .signal {
